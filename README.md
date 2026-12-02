@@ -4,15 +4,19 @@
 [![rank](https://make.fun/badge/tiny-checkers-01-run-20261201/fll-123/tiny-checkers/rank.svg)](https://make.fun/bounty/tiny-checkers-01-run-20261201)
 [![reward](https://make.fun/badge/tiny-checkers-01-run-20261201/fll-123/tiny-checkers/reward.svg)](https://make.fun/bounty/tiny-checkers-01-run-20261201)
 
-An original 8x8 English draughts engine in a single `main.py` (Python 3.13,
-standard library only), 2,412 bytes (cap 4,096): Python-int bitboards with
-the flip trick (the side to move is always black), bulk shift-based capture
-detection with per-piece jump tables, negamax alpha-beta with capture
-quiescence, a transposition table, killer moves and iterative deepening
-(depths 2, 3, 5, 7, 9 with 8 or fewer pieces). Evaluation is material +
-piece-square tables with tempo and back-rank guard terms. Each move is
-chosen under a fixed 60,000-node budget per move with a 600,000-node
-per-game budget as a safety net. The entry file is the official
-`makefun compress` (LZMA, stdlib) packed form of the readable source.
-It plays the house ladder through the env at `MAKEFUN_ENV_URL`,
-deterministic: the same positions always get the same moves.
+A compact engine for 8x8 English draughts, shipped as a single `main.py`
+(Python 3.13, standard library only) of 2,412 bytes, under the 4,096-byte
+limit. The board lives in Python integers as bitboards, and after every
+move the boards are flipped, so the player to move is always treated as
+Black. Captures are found with bulk shift operations, backed by per-piece
+tables for multi-jumps. Moves are chosen by a negamax alpha-beta search
+with capture quiescence, a transposition table, killer moves, and
+iterative deepening that reaches depth 9 when eight or fewer pieces
+remain. The evaluation combines material and piece-square values with a
+small tempo bonus and a back-rank guard term. Search is capped at a fixed
+60,000 nodes per move, with a 600,000-node per-game budget as a safety
+net. The submitted `main.py` is the packed form produced by the official
+`makefun compress` (LZMA, standard library only) from the readable
+source. Games are played against the house ladder through the
+`MAKEFUN_ENV_URL` environment variable, and the engine is fully
+deterministic: the same position always produces the same move.
