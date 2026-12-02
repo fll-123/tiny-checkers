@@ -5,11 +5,14 @@
 [![reward](https://make.fun/badge/tiny-checkers-01-run-20261201/fll-123/tiny-checkers/reward.svg)](https://make.fun/bounty/tiny-checkers-01-run-20261201)
 
 An original 8x8 English draughts engine in a single `main.py` (Python 3.13,
-standard library only), under 4,096 bytes: negamax alpha-beta with a
-capture-only quiescence, a best-move table, and a material + piece-square
-evaluation. Each move is chosen in two phases: a shallow depth-3 pass ranks
-every legal move, then a depth-8 search (depth 9 with 12 or fewer pieces)
-deepens them in that order under a fixed 40,000-node budget per move, with a
-per-game node budget as a safety net. It plays the house ladder through the
-env at `MAKEFUN_ENV_URL`, deterministic: the same positions always get the
-same moves.
+standard library only), 2,412 bytes (cap 4,096): Python-int bitboards with
+the flip trick (the side to move is always black), bulk shift-based capture
+detection with per-piece jump tables, negamax alpha-beta with capture
+quiescence, a transposition table, killer moves and iterative deepening
+(depths 2, 3, 5, 7, 9 with 8 or fewer pieces). Evaluation is material +
+piece-square tables with tempo and back-rank guard terms. Each move is
+chosen under a fixed 60,000-node budget per move with a 600,000-node
+per-game budget as a safety net. The entry file is the official
+`makefun compress` (LZMA, stdlib) packed form of the readable source.
+It plays the house ladder through the env at `MAKEFUN_ENV_URL`,
+deterministic: the same positions always get the same moves.
